@@ -12,15 +12,24 @@ A prank page with five fake virus screens. Pick one, go fullscreen, leave the ro
 
 Each screen has its own link, for example `#wannacry`.
 
+## Options
+
+- **Starts**: straight away, or when someone touches the PC. In that mode a quiet desktop is shown; leave the
+  mouse and keyboard alone for 3 seconds and the next touch sets it off.
+- **Desktop**: Retro, Modern or Dock. Used for the waiting desktop and for the "You got pranked!" window.
+- **"You got pranked!"**: appears by itself after the time you choose, in English, French or Spanish.
+
 ## Controls
 
 - **F** (while the yellow bar shows) or **F11**: fullscreen
+- **Ctrl + Enter** (**Cmd + Enter** on a Mac): reveal the prank now
 - **Esc**: leave fullscreen, press again to return to the menu
 
 ## It is harmless
 
-It is a static web page. It installs nothing, encrypts nothing and sends nothing. The "Bitcoin address" and
-".onion" links contain characters that real ones never use, so nobody can pay or visit them by accident.
+It is a static web page. It installs nothing, encrypts nothing and sends nothing: its Content-Security-Policy makes
+the browser refuse any outgoing connection. The "Bitcoin address" and ".onion" links contain characters that real ones
+never use, so nobody can pay or visit them by accident. The menu choices are remembered in your browser, nothing else.
 
 Screens 3 and 4 flash. Don't use them on someone with photosensitive epilepsy. And don't leave a prank running
 long enough for someone to wipe their PC or call IT: press Esc and own up.
