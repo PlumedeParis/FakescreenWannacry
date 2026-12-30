@@ -56,12 +56,13 @@ Prank.add({
     const esc = (s) => s.replaceAll('<', '&lt;');
     const icon = (name, label) => `<div class="w-icon">${Icons[name]}<span>${label}</span></div>`;
 
-    const desk = stage.add(`<div class="wana-desktop">
-      <div class="wana-wallpaper"><p>Ooops, your important files are encrypted.</p>
+    // The real one swaps the wallpaper for this text; a custom background takes its place.
+    const RANSOM = `<div class="wana-wallpaper"><p>Ooops, your important files are encrypted.</p>
         <p>If you see this text, but don't see the "Wana Decrypt0r" window,<br>then your antivirus removed the decrypt software or you deleted<br>it from your computer.</p>
         <p>If you need your files you have to run the decrypt software.</p>
         <p>Please find an application file named "@WanaDecryptor@.exe" in<br>any folder or restore from the antivirus quarantine.</p>
-        <p>Run and follow the instructions!</p></div>
+        <p>Run and follow the instructions!</p></div>`;
+    const desk = stage.add(`<div class="wana-desktop">${stage.wallpaper(RANSOM)}
       <div class="w-icons">${icon('bin', 'Recycle Bin')}${icon('handshake', '@WanaDecryptor@.exe')}${icon('text', '@Please_Read_Me@.txt')}${icon('blank', 'Holiday photos.zip.WNCRY')}${icon('blank', 'Budget.xlsx.WNCRY')}${icon('blank', 'CV_final.docx.WNCRY')}</div>
       <div class="w-taskbar"><span>${Icons.start}</span><i>${Icons.handshake}</i><time></time></div>
     </div>`);

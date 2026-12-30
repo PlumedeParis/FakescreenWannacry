@@ -27,11 +27,7 @@ Prank.add({
       g.font = `${font} "Segoe UI", Tahoma, "Liberation Sans", sans-serif`;
       g.fillStyle = colour; g.textAlign = align; g.fillText(s, x, y);
     };
-    const desktop = () => {
-      const dpr = window.devicePixelRatio || 1;
-      W = stage.width; H = stage.height;
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const wallpaper = () => {
       const sky = g.createRadialGradient(W * 0.72, H * 0.46, 0, W * 0.72, H * 0.46, W * 0.85);
       [[0, '#d8f4ff'], [0.06, '#6cc6f2'], [0.25, '#1576c4'], [0.6, '#083a78'], [1, '#031634']].forEach(([o, c]) => sky.addColorStop(o, c));
       g.fillStyle = sky; g.fillRect(0, 0, W, H);
@@ -40,6 +36,17 @@ Prank.add({
         g.beginPath(); g.moveTo(W * 0.72, H * 0.44); g.lineTo(-20, H * (0.45 + s)); g.lineTo(-20, H * (0.62 + s * 1.3)); g.lineTo(W * 0.72, H * 0.48); g.fill();
       }
       g.globalAlpha = 1;
+    };
+    const desktop = () => {
+      const dpr = window.devicePixelRatio || 1;
+      W = stage.width; H = stage.height;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const own = stage.background;
+      if (own) {
+        const s = Math.max(W / own.naturalWidth, H / own.naturalHeight), w = own.naturalWidth * s, h = own.naturalHeight * s;
+        g.drawImage(own, (W - w) / 2, (H - h) / 2, w, h);
+      } else wallpaper();
       [['bin', 'Recycle Bin'], ['computer', 'This PC'], ['documents', 'Documents'], ['folder', 'Games'], ['globe', 'Internet'], ['text', 'todo.txt']]
         .forEach(([name, label], i) => { g.drawImage(img[name], 20, 14 + i * 84, 44, 44); text(label, 42, 74 + i * 84, '12px', '#fff', 'center'); });
       g.fillStyle = '#101820'; g.fillRect(0, H - 40, W, 40);

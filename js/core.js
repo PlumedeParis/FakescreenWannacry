@@ -5,9 +5,10 @@ window.Prank = (() => {
 
   /** Everything a screen starts through its Stage is stopped by stage.destroy(). */
   class Stage {
-    constructor(root, { sound }) {
+    constructor(root, { sound, background = null }) {
       this.root = root;
       this.sound = sound;
+      this.background = background; // the visitor's own wallpaper, as a loaded <img>, or null
       this.abort = new AbortController();
       this.timers = new Set();
       this.alive = true;
@@ -49,6 +50,11 @@ window.Prank = (() => {
       const t = document.createElement('template');
       t.innerHTML = html.trim();
       return parent.appendChild(t.content.firstElementChild);
+    }
+
+    /** The custom wallpaper as HTML, or the given fallback. */
+    wallpaper(fallback = '') {
+      return this.background ? `<img class="custom-wallpaper" src="${this.background.src}" alt="" draggable="false">` : fallback;
     }
 
     beep(freq = 800, ms = 120, { type = 'square', volume = 0.04, delay = 0 } = {}) {

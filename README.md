@@ -14,8 +14,11 @@ Each screen has its own link, for example `#wannacry`.
 
 ## Options
 
-- **Starts**: straight away, or when someone touches the PC. In that mode a quiet desktop is shown; leave the
+- **Starts**: by itself, or when someone touches the PC. In that mode a quiet desktop is shown; leave the
   mouse and keyboard alone for 3 seconds and the next touch sets it off.
+- **See it start**: a normal desktop is shown first and the virus visibly takes it over, or cut straight to the virus.
+- **Background**: use your own picture as the wallpaper of the fake desktops (also behind Blaster, MEMZ and WannaCry).
+  The picture stays in the page's memory: it is never uploaded or saved, so pick it again after closing the tab.
 - **Desktop**: Retro, Modern or Dock. Used for the waiting desktop and for the "You got pranked!" window.
 - **"You got pranked!"**: appears by itself after the time you choose, in English, French or Spanish.
 

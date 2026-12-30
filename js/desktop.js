@@ -24,7 +24,7 @@ window.Desktop = (() => {
       modern: `<div class="d-bar"><i class="d-dots"></i>${apps}<time></time></div>`,
       dock: `<div class="d-top"><b>Desktop</b><span>File</span><span>Edit</span><span>View</span><time></time></div><div class="d-bar">${apps}</div>`,
     }[theme];
-    const el = stage.add(`<div class="desktop ${theme}"><div class="d-icons">${icons}</div>${bar}</div>`);
+    const el = stage.add(`<div class="desktop ${theme}${stage.background ? ' custom' : ''}">${stage.wallpaper()}<div class="d-icons">${icons}</div>${bar}</div>`);
     const tick = () => { el.querySelector('time').textContent = time(); };
     tick();
     stage.every(5000, tick);
@@ -33,6 +33,69 @@ window.Desktop = (() => {
       e.target.closest('.d-icon')?.classList.add('on');
     });
     return el;
+  };
+
+  // What happens on the desktop in the seconds before each virus takes over the screen.
+  const EFFECTS = {
+    // The icon labels lose their letters.
+    async cascade(stage, el) {
+      const letters = [...el.querySelectorAll('.d-icon span')].flatMap((label) => {
+        label.innerHTML = [...label.textContent].map((c) => `<i>${c}</i>`).join('');
+        return [...label.children];
+      }).sort(() => Math.random() - 0.5);
+      for (const letter of letters) {
+        const drop = stage.height - letter.getBoundingClientRect().bottom - 6;
+        letter.style.transition = `transform ${300 + drop * 0.7}ms cubic-bezier(.5,0,1,.6)`;
+        letter.style.transform = `translateY(${drop}px)`;
+        stage.beep(90 + Math.random() * 120, 6);
+        await stage.wait(110);
+      }
+      await stage.wait(900);
+    },
+    // Everything stops responding.
+    async blaster(stage, el) {
+      el.classList.add('frozen');
+      await stage.wait(2600);
+      stage.chime();
+    },
+    async memz(stage, el) {
+      for (let i = 0; i < 22; i++) {
+        const icon = stage.add(`<div class="d-stamp">${Icons[i % 3 ? 'error' : 'warning']}</div>`, el);
+        icon.style.left = `${Math.random() * 92}%`;
+        icon.style.top = `${Math.random() * 88}%`;
+        if (i % 4 === 0) stage.chime();
+        await stage.wait(Math.max(50, 380 - i * 20));
+      }
+    },
+    async petya(stage, el) {
+      el.classList.add('frozen');
+      await stage.wait(2200);
+      stage.add('<div class="d-off"></div>', el);
+      await stage.wait(2400);
+    },
+    // The files lock one after another.
+    async wannacry(stage, el) {
+      for (const icon of el.querySelectorAll('.d-icon')) {
+        icon.classList.add('on');
+        await stage.wait(420);
+        icon.innerHTML = `${Icons.blank}<span>${icon.textContent}<wbr>.WNCRY</span>`;
+        stage.beep(300, 40);
+        await stage.wait(180);
+      }
+      await stage.wait(900);
+    },
+  };
+
+  /** Plays the visible start: a program opens by itself, then the virus gets to work on the desktop. */
+  const infect = async (stage, el, id) => {
+    const win = stage.add(`<div class="d-window d-run"><div class="d-title">free_game.exe</div>
+      <div class="d-body"><p>Starting...</p><div class="d-progress"><i></i></div></div></div>`, el);
+    win.style.left = `${Math.max(8, (stage.width - win.offsetWidth) / 2)}px`;
+    win.style.top = `${stage.height * 0.36}px`;
+    await stage.wait(2600);
+    win.remove();
+    await stage.wait(500);
+    await EFFECTS[id](stage, el);
   };
 
   const confetti = (stage, el) => {
@@ -75,5 +138,5 @@ window.Desktop = (() => {
     document.title = w.title;
   };
 
-  return { show, reveal };
+  return { show, infect, reveal };
 })();

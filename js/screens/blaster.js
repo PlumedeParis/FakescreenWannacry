@@ -28,7 +28,7 @@ Prank.add({
     const screen = (html) => { stage.root.replaceChildren(); return stage.add(html); };
 
     const desktop = (delay) => {
-      const el = screen(`<div class="xp">${WALLPAPER}
+      const el = screen(`<div class="xp">${stage.wallpaper(WALLPAPER)}
         <div class="xp-icons">${icon('documents', 'My Documents')}${icon('computer', 'My Computer')}${icon('globe', 'Internet')}${icon('folder', 'Photos')}${icon('text', 'homework.txt')}</div>
         <div class="xp-bin">${icon('bin', 'Recycle Bin')}</div>
         <div class="xp-taskbar"><button class="xp-start">${Icons.start}start</button><span class="xp-tray"></span></div>
