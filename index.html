@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fake Virus</title>
+  <meta name="description" content="Five fake virus screens for pranking your friends. Nothing real, nothing installed.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffcf00'/%3E%3Cpath d='M0 32L32 0V14L14 32zM0 12L12 0H0z' fill='%23111'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+  <main id="menu">
+    <header>
+      <h1>Fake Virus</h1>
+      <p>Pick a screen, put it in fullscreen, leave the room. It's only a web page: nothing gets installed, encrypted or sent.</p>
+    </header>
+    <ol id="list"></ol>
+    <footer>
+      <label><input type="checkbox" id="auto"> Go fullscreen when I pick one</label>
+      <label><input type="checkbox" id="sound" checked> Sound</label>
+      <p><kbd>F11</kbd> or <kbd>F</kbd> fullscreen <kbd>Esc</kbd> leave fullscreen, then back here</p>
+      <p class="note">Screens 3 and 4 flash.</p>
+    </footer>
+  </main>
+  <div id="stage" hidden></div>
+  <div id="hint" hidden>
+    <button id="hint-full">Fullscreen <kbd>F</kbd></button>
+    <button id="hint-back">Back to menu <kbd>Esc</kbd></button>
+  </div>
+  <noscript>This page needs JavaScript to show the fake screens.</noscript>
+  <script src="js/vga-font.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/textmode.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/screens/cascade.js"></script>
+  <script src="js/screens/blaster.js"></script>
+  <script src="js/screens/memz.js"></script>
+  <script src="js/screens/petya.js"></script>
+  <script src="js/screens/wannacry.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

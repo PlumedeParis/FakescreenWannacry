@@ -1,0 +1,123 @@
+/* Text mode (Cascade, Petya, MEMZ boot) */
+.textmode { position: absolute; left: 0; display: block; cursor: none; }
+
+/* Level 2: Windows XP */
+.xp, .xp-blue, .xp-black { position: absolute; inset: 0; font: 11px/1.25 Tahoma, "DejaVu Sans Condensed", Verdana, sans-serif; color: #000; cursor: default; }
+.xp-wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xp-icons { position: absolute; left: 6px; top: 8px; display: grid; gap: 14px; }
+.xp-bin { position: absolute; right: 6px; bottom: 42px; }
+.xp-icon { width: 78px; padding: 2px; border: 0; background: none; font: inherit; color: #fff; text-shadow: 1px 1px 2px #000; text-align: center; cursor: default; }
+.xp-icon svg { display: block; width: 34px; height: 34px; margin: 0 auto 4px; }
+.xp-icon span { padding: 0 2px; }
+.xp-icon.on svg { filter: brightness(.65) sepia(.4) hue-rotate(180deg) saturate(3); }
+.xp-icon.on span { background: #316ac5; }
+.xp-taskbar { position: absolute; inset: auto 0 0; height: 30px; display: flex; justify-content: space-between; background: linear-gradient(#1f2f86 0, #3165c4 3%, #3682e5 6%, #4490e6 10%, #3883e5 12%, #2b71e0 15%, #2663da 18%, #235bd6 20%, #2258d5 23%, #245ddb 54%, #2562df 86%, #245fdc 89%, #2158d4 92%, #1d4ec0 95%, #1941a5 98%); }
+.xp-start { display: flex; align-items: center; gap: 6px; width: 100px; padding: 0 0 2px 10px; border: 0; border-radius: 0 9px 9px 0; color: #fff; font: italic 700 18px "Franklin Gothic Medium", "Trebuchet MS", "Liberation Sans", sans-serif; text-shadow: 1px 1px 2px #1c3f13; background: radial-gradient(circle at 50% 100%, #5eac56 0, #3c873c 62%, #2f7a2f); box-shadow: inset 0 5px 10px #79ce71, inset -3px -4px 8px #1f5c1f, 3px 0 4px rgb(0 0 40 / .4); cursor: default; }
+.xp-start svg { width: 18px; height: 18px; color: #ffe27a; }
+.xp-tray { display: flex; align-items: center; padding: 0 14px 0 18px; color: #fff; background: linear-gradient(#0c59b9 1%, #139ee9 6%, #18b5f2 10%, #139beb 14%, #1290e8 19%, #0d8dea 63%, #0d9ff1 81%, #0f9eed 88%, #119be9 91%, #1392e2 94%, #137ed7 97%, #095bc9); box-shadow: inset 1px 0 #14a5f0, -1px 0 #092e51; }
+.xp-window { position: absolute; left: max(4px, calc(50% - 190px)); top: max(8px, calc(50% - 170px)); width: min(380px, calc(100% - 8px)); border: solid #0831d9; border-width: 0 3px 3px; border-radius: 8px 8px 0 0; background: #ece9d8; box-shadow: 2px 3px 8px rgb(0 0 0 / .35); }
+.xp-title { margin: 0 -3px; height: 29px; padding: 7px 9px 0; border-radius: 8px 8px 0 0; color: #fff; font: 700 13px "Trebuchet MS", "Liberation Sans", sans-serif; text-shadow: 1px 1px #0f1089; background: linear-gradient(#0997ff, #0053ee 8%, #0050ee 40%, #06f 88%, #06f 93%, #005bff 95%, #003dd7 96%); }
+.xp-body { padding: 16px 14px 14px; }
+.xp-row { display: flex; gap: 14px; }
+.xp-row svg { flex: none; width: 34px; height: 34px; }
+.xp-row p { margin: 0; line-height: 1.35; }
+.xp-count { margin: 20px 0 14px 48px; }
+.xp-count b { font-weight: 400; margin-left: 12px; font-variant-numeric: tabular-nums; }
+.xp-body fieldset { margin: 0; padding: 4px 10px 10px; border: 1px solid #d0d0bf; border-radius: 4px; }
+.xp-body legend { color: #0046d5; padding: 0 3px; }
+.xp-body fieldset div { height: 92px; padding: 5px; line-height: 1.35; background: #ece9d8; border: 1px solid #7f9db9; }
+.xp-blue { background: linear-gradient(#00309c 0 12%, #dfe8fb 12% calc(12% + 2px), #5a7edc calc(12% + 2px) calc(88% - 2px), #f0a35a calc(88% - 2px) 88%, #00309c 88%); display: grid; place-items: center; color: #fff; cursor: none; }
+.xp-blue::before { content: ""; position: absolute; inset: 12% 0 auto; height: 40%; background: radial-gradient(ellipse at 15% 0, rgb(255 255 255 / .35), transparent 55%); }
+.xp-blue p { font: 400 22px Tahoma, "DejaVu Sans Condensed", Verdana, sans-serif; margin: 0; }
+.xp-blue .xp-welcome { font: italic 700 48px "Franklin Gothic Medium", "Trebuchet MS", "Liberation Sans", sans-serif; text-shadow: 3px 3px 2px #00309c; }
+.xp-black { background: #000; display: grid; place-items: center; cursor: none; }
+.xp-boot { color: #fff; text-align: center; font: 700 52px "Franklin Gothic Medium", "Liberation Sans", Arial, sans-serif; }
+.xp-boot sup { color: #f2661f; font-size: .45em; margin-left: 4px; }
+.xp-progress { width: 148px; height: 16px; margin: 90px auto 0; padding: 2px; border: 2px solid #b2b2b2; border-radius: 6px; overflow: hidden; }
+.xp-progress i { display: block; width: 34px; height: 100%; background: repeating-linear-gradient(90deg, transparent 0 1px, #2838c7 1px 3px, #7d8ff0 3px 7px, #2838c7 7px 10px, transparent 10px 12px); animation: xp-boot 2s steps(16) infinite; }
+@keyframes xp-boot { from { transform: translateX(-38px); } to { transform: translateX(146px); } }
+
+/* Level 3: MEMZ */
+.memz { position: absolute; inset: 0; width: 100%; height: 100%; cursor: none; touch-action: none; }
+.memz-cursor { position: absolute; left: 0; top: 0; pointer-events: none; }
+.memz-cursor svg { display: block; }
+.bsod { position: absolute; inset: 0; display: grid; align-items: center; padding: 0 10%; background: #0078d7; color: #fff; font: 300 clamp(17px, 1.9vw, 30px)/1.4 "Segoe UI Light", "Segoe UI", "Liberation Sans", sans-serif; cursor: none; }
+.bsod > div { max-width: 1000px; }
+.bsod h1 { margin: 0 0 .25em; font: 300 6em/1 "Segoe UI Light", "Segoe UI", "Liberation Sans", sans-serif; }
+.bsod p { margin: 0 0 1.1em; }
+.bsod b { font-weight: inherit; }
+.bsod small { font-size: .55em; }
+
+/* Level 5: WannaCry. Measured from a screenshot of the real window, laid out at 812x613. */
+.wana-desktop { position: absolute; inset: 0; overflow: hidden; background: #000; font: 12px/1.3 "Segoe UI", Tahoma, "Liberation Sans", sans-serif; color: #000; cursor: default; }
+.wana-wallpaper { position: absolute; left: 50%; top: calc(50% - 20px); width: 1130px; transform: translate(-50%, -50%); color: #e00000; font: 700 33px/1.25 Arial, "Liberation Sans", sans-serif; }
+.wana-wallpaper p { margin: 0 0 1.1em; }
+.wana-wallpaper p:first-child { font-size: 44px; }
+.w-icons { position: absolute; left: 4px; top: 8px; display: grid; gap: 10px; }
+.w-icon { width: 92px; text-align: center; color: #fff; text-shadow: 0 1px 2px #000; overflow-wrap: anywhere; }
+.w-icon svg { display: block; width: 42px; height: 42px; margin: 0 auto 3px; }
+.w-taskbar { position: absolute; inset: auto 0 0; height: 40px; display: flex; align-items: center; background: #3a1515; color: #fff; }
+.w-taskbar span { width: 48px; display: grid; place-items: center; }
+.w-taskbar span svg { width: 20px; height: 20px; }
+.w-taskbar i { height: 40px; width: 60px; display: grid; place-items: center; background: rgb(255 255 255 / .2); }
+.w-taskbar i svg { width: 24px; height: 24px; }
+.w-taskbar time { margin: 0 16px 0 auto; }
+
+.wana { position: absolute; width: 812px; height: 613px; transform-origin: 0 0; border: 7px solid #d2868a; border-top: 0; background: #841212; color: #fff; box-shadow: 0 0 0 1px #a35a5e, 0 6px 26px rgb(0 0 0 / .7); font: 12px Arial, "Liberation Sans", sans-serif; }
+.wana > * { position: absolute; margin: 0; }
+.wana-title { inset: 0 -7px auto; height: 27px; background: #d2868a; color: #1c0a0a; font: 15px/27px "Segoe UI", "Liberation Sans", sans-serif; text-align: center; touch-action: none; }
+.wana-title svg { position: absolute; left: 8px; top: 5px; width: 17px; height: 17px; }
+.wana-title button { position: absolute; right: 7px; top: 0; width: 45px; height: 20px; padding: 0; border: 0; background: #c75050; color: #fff; font: 11px/20px "Segoe UI Symbol", "DejaVu Sans", sans-serif; }
+.wana-title button:hover { background: #e04343; }
+.wana-lock { left: 51px; top: 37px; width: 129px; height: 129px; border: 2px solid; border-color: #fff #ddd #ddd #fff; }
+.wana-lock svg { display: block; width: 100%; height: 100%; }
+.wana h2 { left: 236px; top: 34px; width: 440px; text-align: center; white-space: nowrap; font: 700 20px/26px Arial, "Liberation Sans", sans-serif; }
+.wana > select { left: 687px; top: 40px; width: 110px; height: 21px; padding: 0 2px; border: 1px solid #acacac; border-radius: 0; background: linear-gradient(#f0f0f0, #e5e5e5); color: #000; font: 12px "Segoe UI", "Liberation Sans", sans-serif; }
+.wana-text { left: 236px; top: 71px; width: 561px; height: 402px; padding: 1px 3px; overflow-y: scroll; background: #fff; color: #000; border: 2px solid; border-color: #696969 #e3e3e3 #e3e3e3 #696969; font: 14.700px/18.700px Cambria, Caladea, Georgia, "Liberation Serif", serif; user-select: text; -webkit-user-select: text; scrollbar-width: auto; scrollbar-color: #cdcdcd #f0f0f0; }
+.wana-text h4 { margin: 18px 0 0; font-size: 19px; line-height: 21px; }
+.wana-text h4:first-child { margin-top: 0; }
+.wana-text p { margin: 0; }
+.wana-panel { left: 9px; width: 221px; height: 142px; border: 1px solid #cfa5a5; text-align: center; }
+.wana-panel.raised { top: 176px; } .wana-panel.lost { top: 329px; }
+.wana-panel > * { position: absolute; margin: 0; left: 0; width: 196px; }
+.wana-panel h3 { top: 13px; width: 100%; padding-left: 0; color: #ff0; font: 700 14px/18px Arial, "Liberation Sans", sans-serif; opacity: .88; white-space: nowrap; }
+.wana-panel time { top: 42px; font-weight: 700; font-size: 12px; }
+.wana-panel b { top: 78px; font-size: 13px; }
+.wana-panel canvas { left: 12px; top: 99px; width: 175px; height: 21px; }
+.wana-bar { left: auto !important; right: 3px; top: 34px; width: 18px !important; height: 91px; border: 1px solid; border-color: #6d0f0f #c99 #c99 #6d0f0f; background: linear-gradient(#00e000, #7a6a00 55%, #e00000); }
+.wana-bar i { display: block; background: #841212; }
+.wana nav { left: 27px; top: 504px; display: grid; justify-items: start; gap: 13px; }
+.wana nav a { color: #8fd3e6; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.wana nav .big { font: 700 16px Arial, "Liberation Sans", sans-serif; }
+.wana-pay { left: 236px; top: 480px; width: 561px; height: 76px; border: 1px solid #cfa5a5; }
+.wana-pay > * { position: absolute; margin: 0; }
+.wana-pay svg { left: 1px; top: 9px; width: 136px; height: 54px; }
+.wana-pay b { left: 144px; top: 7px; color: #ff0; opacity: .88; font-size: 14px; white-space: nowrap; }
+.wana-pay input { left: 143px; top: 33px; width: 374px; height: 31px; padding: 0 6px; border: 2px solid #fff; border-radius: 0; background: #841212; color: #fff; font: 700 14px Arial, "Liberation Sans", sans-serif; outline: 0; }
+.wana-pay button { left: 521px; top: 32px; width: 34px; height: 33px; padding: 0; border: 1px solid #acacac; background: linear-gradient(#f0f0f0, #e5e5e5); color: #000; letter-spacing: -.02em; font: 10px "Segoe UI", "Liberation Sans", sans-serif; }
+.wana-btn { top: 566px; width: 264px; height: 29px; border: 1px solid #acacac; background: linear-gradient(#f0f0f0, #e5e5e5); color: #000; font: 700 15px Arial, "Liberation Sans", sans-serif; }
+.wana-btn.check { left: 236px; border: 2px solid #66c0d8; } .wana-btn.decrypt { left: 532px; }
+.wana-btn:hover, .wana-pay button:hover, .w-dialog button:hover { border-color: #7eb4ea; background: linear-gradient(#ecf4fc, #dcecfc); }
+
+.w-shade { position: absolute; inset: 0; }
+.w-dialog { position: absolute; left: 50%; top: 32%; translate: -50% 0; max-width: calc(100% - 16px); border: 7px solid #d2868a; border-top: 0; background: #f0f0f0; box-shadow: 0 0 0 1px #a35a5e, 0 8px 28px rgb(0 0 0 / .6); }
+.w-dialog[style*="top"] { translate: none; }
+.w-dtitle { position: relative; margin: 0 -7px; height: 28px; background: #d2868a; font-size: 14px; line-height: 27px; text-align: center; touch-action: none; }
+.w-dtitle button { position: absolute; right: 7px; top: 0; width: 42px; min-width: 0; height: 19px; border: 0; background: #c75050; color: #fff; font-size: 10px; }
+.w-dialog button { min-width: 80px; height: 24px; border: 1px solid #acacac; background: linear-gradient(#f0f0f0, #e5e5e5); font: inherit; }
+.w-dialog .w-dtitle button { min-width: 0; height: 19px; border: 0; background: #c75050; font-size: 10px; }
+.w-msg { display: flex; gap: 14px; padding: 24px 22px; background: #fff; }
+.w-msg svg { flex: none; width: 34px; height: 34px; }
+.w-msg p { margin: 0; align-self: center; }
+.w-foot { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 12px; }
+.w-wait { padding: 20px; } .w-wait p { margin: 0 0 10px; }
+.w-wait div { height: 16px; border: 1px solid #bcbcbc; background: #e6e6e6; overflow: hidden; }
+.w-wait i { display: block; width: 30%; height: 100%; background: #06b025; animation: w-wait 1.4s linear infinite; }
+@keyframes w-wait { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+.w-decrypt { padding: 14px 14px 0; } .w-decrypt p { margin: 0 0 8px; }
+.w-decrypt > div:not(.w-foot) { display: flex; gap: 8px; } .w-decrypt select { flex: 1; font: inherit; }
+.w-decrypt pre { height: 180px; margin: 10px 0 0; padding: 4px; overflow-y: scroll; background: #fff; border: 1px solid #abadb3; font: inherit; }
+.w-decrypt .w-foot { padding: 10px 0; }
+.w-contact { padding: 12px 12px 0; } .w-contact textarea { display: block; width: 100%; height: 150px; resize: none; border: 1px solid #abadb3; font: inherit; }
+.w-contact .w-foot { padding: 10px 0; }
+@media (max-width: 700px) { .wana-wallpaper { width: 92vw; font-size: 15px; } .wana-wallpaper p:first-child { font-size: 20px; } .wana-wallpaper br { display: none; } .w-icons { display: none; } }
